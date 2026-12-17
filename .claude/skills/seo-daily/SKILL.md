@@ -19,7 +19,7 @@ Items with status `approved`: start `seo-publisher` to apply each one under its 
 
 ## 3. Send the reminder
 
-Read `GET /api/meta/notify` for the addresses the owner has set on the Users tab. If there are none, skip the email and say so in the run's summary.
+Read `GET /api/meta/notify` for the addresses the owner has set on the Approvers tab. If there are none, skip the email and say so in the run's summary.
 
 Send one email to those addresses (Gmail `send_message`; this is a reminder to the team, not outreach, and goes to no one else). Send it only when there is something to say: skip it when nothing is waiting, nothing was published and nothing is blocked.
 
@@ -28,7 +28,7 @@ Subject: `SEO: <n> waiting on you, <n> publishing soon` (leave out a part that i
 Body, in this order, plain text, short lines:
 
 1. **Published today**: title and live URL of each.
-2. **Must be checked before it can publish**: for each item with `auto.open` above zero, the title, each outstanding must-check item with its section and quoted words, and the link `https://seo-hub-production-7c4a9c81.up.railway.app/approvals?open=<id>#<id>`.
+2. **Must be checked before it can publish**: for each item with `auto.open` above zero, the title, each outstanding must-check item with its section and quoted words, and the link `https://evo-hub-production.up.railway.app/seo/approvals?open=<id>#<id>`.
 3. **Publishing by itself soon**: title and the date and time of `auto_publish_at`, with the same link and the words "press Hold to stop it".
 4. **Waiting for a decision**: refreshes, fixes and information requests in `review`, oldest first, with how many days each has waited.
 5. **Stopped**: anything the publisher refused to publish and why.

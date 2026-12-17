@@ -1,13 +1,13 @@
 # The tracker
 
-The tracker is the one place the owner reviews and approves work: https://seo-hub-production-7c4a9c81.up.railway.app. It is password-protected. It runs on Railway (project `evo-seo-hub`, service `seo-hub`) and keeps its data on a volume.
+The tracker is the one place the owner reviews and approves work: https://evo-hub-production.up.railway.app/seo. It is the SEO section of the Ops Hub (repo `LaytonEvo/Evo-Hub`, Railway project `evo-ops-hub`), behind Evolution Golf Google sign-in, and keeps its data in the hub's database. The old tracker at seo-hub-production-7c4a9c81.up.railway.app is read-only since the move: never write to it.
 
 ## Calling the API
 
 Every call needs the agent token. In a Claude cloud session the network proxy adds it for this host, so send any placeholder:
 
 ```bash
-curl -s https://seo-hub-production-7c4a9c81.up.railway.app/api/items -H "Authorization: Bearer dummy"
+curl -s https://evo-hub-production.up.railway.app/seo/api/items -H "Authorization: Bearer dummy"
 ```
 
 A 401 means the credential is not set up for the session's environment. Report that; do not look for the token elsewhere.
@@ -39,13 +39,13 @@ Read a document before changing it and pass its `version` as `if_version`. A 409
 - `pages`: the page monitor, replaced each week. One document per URL path: `url`, `title`, `type`, `clicks`, `impressions`, `position`, `ctr` (last 28 days), `prev_clicks`, `prev_position` (the 28 days before), `trend` (weekly clicks, last 8 complete weeks), `flags` (list of `{tone, label, detail}` for blog posts that need a refresh; tones `pr` red, `pa` amber, `pb` blue). The owner's "Add to plan" sets `plan: true`; keep it when rewriting the document and treat it as a request to schedule that refresh.
 - `social`: drafts for the owner to post themselves. Id `<item>-<channel>`. Fields: `item`, `channel` (`instagram`, `facebook`, `email`), `headline`, `text`, `image` (https URL), `button`, `url`, `hold` (when not to post yet), `status` (`draft`, `approved`, `changes`), `note` (the owner's). Never overwrite a draft the owner has edited or approved. Nothing is posted by any agent.
 - `dates`: the owner's key dates (`date`, `title`). Read them when choosing the week's work; content for a date should be live 4 to 6 weeks before it.
-- `meta`: `notify` (`emails`: where the daily reminder goes; set by the owner on the Users tab, read only), `history` (Search Console: `weeks` list of `{start, clicks, impressions, position, ctr}`, `last28`, `prev28`, `updated`), `links` (Ahrefs: `dr`, `refdomains`, `rivals` list of `{domain, dr}`, optional `pipeline` `{found, draft, sent, won}`, `updated`), and the older `baseline`.
+- `meta`: `notify` (`emails`: where the daily reminder goes; set by the owner on the Approvers tab, read only), `history` (Search Console: `weeks` list of `{start, clicks, impressions, position, ctr}`, `last28`, `prev28`, `updated`), `links` (Ahrefs: `dr`, `refdomains`, `rivals` list of `{domain, dr}`, optional `pipeline` `{found, draft, sent, won}`, `updated`), and the older `baseline`.
 - `runs`: one document per automatic run, shown on the Runs tab. Id `<YYYY-MM-DD>-<weekly|daily>`. Fields: `kind`, `started` and `finished` (ISO), `status` (`running`, `ok`, `partial`, `failed`), `summary`, the lists `published`, `applied`, `drafted`, `waiting`, `skipped` and `failed` (entries of `{title or what, url, why}`), `missing` (list of connection names) and `email`. The tab warns when no run has reported for more than four days. `meta/schedule` (`runs`: list of `{name, when, does}`) is the schedule shown above the list; update it when the schedule changes.
 - `log`: written by the site. Read only.
 
 ## Approval
 
-The owner adds users on the tracker's Users tab and assigns each approval to a person. An item with no named approver goes to the default approver set there, otherwise to the owner. An assigned user can decide only their own items; the owner can decide any.
+The owner adds users on the tracker's Approvers tab and assigns each approval to a person. An item with no named approver goes to the default approver set there, otherwise to the owner. An assigned user can decide only their own items; the owner can decide any.
 
 The API also refuses, from the agent token: any change to `auto_hold` or `spot_done`, an `auto_publish_at` less than 48 hours ahead, and any write to `meta/notify`.
 
